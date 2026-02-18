@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LeBron Games</title>
+    
+    <!-- Tailwind CSS for Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore-compat.js"></script>
+
+    <!-- CUSTOM STYLES -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="w-full flex flex-col items-center justify-center p-4">
+
+    <!-- Background Layer -->
+    <div class="bg-gradient-animate"></div>
+
+    <!-- MAIN APP CONTAINER -->
+    <main id="app-container" class="w-full max-w-md glass-panel rounded-3xl p-6 md:p-8 relative transition-all duration-500 max-h-[90vh] overflow-y-auto scroller">
+        
+        <!-- Header / Logo -->
+        <header class="text-center mb-8 relative z-10 sticky top-0 bg-[#0f0a1e]/80 backdrop-blur-sm py-2 -mt-2 rounded-b-xl border-b border-white/5">
+            <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-purple-500 cursor-pointer" onclick="app.showLanding()">
+                LEBRON GAMES
+            </h1>
+            <p class="text-[10px] md:text-xs text-purple-200/50 uppercase tracking-widest mt-1">Multiplayer Arcade</p>
+        </header>
+
+        <!-- Notification Toast -->
+        <div id="toast" class="absolute top-0 left-0 w-full bg-indigo-600 text-white text-sm py-3 px-4 text-center transform -translate-y-full transition-transform duration-300 z-50 shadow-lg font-semibold rounded-t-3xl">
+            Notification
+        </div>
+
+        <!-- VIEW 1: LANDING PAGE -->
+        <section id="view-landing" class="flex flex-col gap-4 animate-fade-in pb-8">
+            <button onclick="app.showHostSetup()" class="btn-primary w-full py-4 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-lg border border-purple-500/30 shadow-lg shadow-purple-900/20">
+                Host a Game
+            </button>
+            <button onclick="app.showPlayerJoin()" class="btn-primary w-full py-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-300 font-semibold text-lg border border-white/10 shadow-lg">
+                Join a Game
+            </button>
+            <div id="reconnect-msg" class="hidden text-center text-xs text-yellow-400 mt-2 animate-pulse">
+                Restoring previous session...
+            </div>
+            
+            <button onclick="app.showAboutDev()" class="mt-8 text-[10px] text-white/20 hover:text-purple-300 transition-colors uppercase tracking-widest text-center">
+                About Lifra.devs
+            </button>
+        </section>
+
+        <!-- VIEW: ABOUT DEVELOPER -->
+        <section id="view-about-dev" class="hidden flex flex-col items-center animate-fade-in relative min-h-[400px]">
+            <div class="absolute top-0 left-0 w-32 h-32 bg-purple-500/10 rounded-full blur-3xl -z-10 animate-pulse"></div>
+            <div class="absolute bottom-10 right-0 w-40 h-40 bg-indigo-500/10 rounded-full blur-3xl -z-10 animate-pulse"></div>
+
+            <div class="relative mb-6 mt-2 group">
+                <div class="absolute inset-0 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-full blur opacity-50 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                <div class="relative w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-white/10 shadow-2xl animate-float bg-slate-800">
+                    <img src="Lifra.png" alt="Developer" class="w-full h-full object-cover" onerror="this.src='https://ui-avatars.com/api/?name=L&background=random'">
+                </div>
+            </div>
+
+            <h2 class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-200 to-pink-300 mb-1">Lifra.devs</h2>
+            <p class="text-[10px] text-indigo-300 uppercase tracking-[0.3em] mb-6 opacity-70">App Developer</p>
+
+            <div class="flex gap-4 mb-8">
+                <!-- Social Links -->
+                <a href="https://www.facebook.com/elton.johnlennon.bundukin15/" target="_blank" class="p-3 bg-white/5 hover:bg-purple-500/20 rounded-xl transition-all hover:-translate-y-1 border border-white/5 group">
+                    <svg class="w-5 h-5 text-blue-400 group-hover:text-blue-300" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/elton-john-lennon-bundukin-68b386216" target="_blank" class="p-3 bg-white/5 hover:bg-purple-500/20 rounded-xl transition-all hover:-translate-y-1 border border-white/5 group">
+                    <svg class="w-5 h-5 text-blue-300 group-hover:text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+                <a href="https://github.com/superEnne" target="_blank" class="p-3 bg-white/5 hover:bg-purple-500/20 rounded-xl transition-all hover:-translate-y-1 border border-white/5 group">
+                    <svg class="w-5 h-5 text-white/70 group-hover:text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+            </div>
+
+            <!-- Animated Quote -->
+            <div class="w-full bg-slate-900/40 p-6 rounded-2xl border border-white/5 relative overflow-hidden group hover:border-purple-500/30 transition-colors">
+                <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-purple-500 to-transparent"></div>
+                <div class="space-y-3 text-center italic text-sm md:text-base text-purple-100/90 font-serif">
+                    <p class="reveal-text reveal-delay-2">"Kalapastangan ang 'di ka ibigin"</p>
+                    <p class="reveal-text reveal-delay-3">"Kalokohan ang 'di ka isipin"</p>
+                    <p class="reveal-text reveal-delay-4">"Kung ang mundo ay biglang gugunawin"</p>
+                    <p class="reveal-text reveal-delay-5 font-bold text-purple-300 not-italic sans-serif mt-2">"Ikaw ang una kong hahanapin"</p>
+                </div>
+            </div>
+
+            <button onclick="app.showLanding()" class="mt-8 mb-4 text-xs text-white/30 hover:text-white py-4 transition-colors flex items-center gap-1">
+                <span>←</span> Back to Home
+            </button>
+        </section>
+
+        <!-- VIEW 2: HOST LOBBY -->
+        <section id="view-host-lobby" class="hidden flex flex-col gap-6 animate-fade-in">
+            <div class="text-center space-y-2 group">
+                <p class="text-sm text-purple-200/70">Room Code</p>
+                <div onclick="app.copyCode()" class="relative inline-block cursor-pointer transition-transform active:scale-95" title="Click to Copy">
+                    <div class="text-5xl font-mono font-bold text-white tracking-widest drop-shadow-lg" id="host-room-code">----</div>
+                </div>
+                <p class="text-xs text-white/30">Tap code to copy</p>
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-sm text-purple-200/70 block">Select Game</label>
+                <div class="relative">
+                    <select id="game-selector" class="appearance-none w-full bg-slate-900/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-purple-500 transition-colors">
+                        <option value="trivia">Quiz: Speech Styles</option>
+                        <option value="chameleon">Social Chameleon</option>
+                        <option value="video">Video Discussion (Titanic)</option>
+                        <option value="guess">Guess the Word (RPS)</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-white/50">▼</div>
+                </div>
+            </div>
+
+            <div class="bg-slate-900/30 rounded-xl p-4 min-h-[150px] flex flex-col border border-white/5">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm font-semibold text-purple-300">Players Joined</span>
+                    <span id="host-player-count" class="text-xs bg-purple-600/30 px-2 py-0.5 rounded text-purple-200 border border-purple-500/20">0</span>
+                </div>
+                <ul id="host-player-list" class="space-y-2 max-h-40 overflow-y-auto scroller">
+                    <li class="text-white/30 text-center text-sm italic mt-4">Waiting for players...</li>
+                </ul>
+            </div>
+
+            <div class="flex flex-col gap-3 mt-2">
+                <button id="btn-start-game" onclick="app.startGame()" class="btn-primary w-full py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold shadow-lg shadow-purple-900/50">
+                    Start Game
+                </button>
+                <button onclick="app.endSession()" class="text-xs text-red-400 hover:text-red-300 font-medium py-2 transition-colors text-center">
+                    End Session & Kick All
+                </button>
+            </div>
+        </section>
+
+        <!-- VIEW 3: PLAYER JOIN -->
+        <section id="view-player-join" class="hidden flex flex-col gap-4 animate-fade-in">
+            <div class="space-y-1">
+                <label class="text-sm text-purple-200/70 ml-1">Room Code</label>
+                <input type="text" id="player-code-input" maxlength="4" placeholder="ABCD" class="w-full bg-slate-900/50 border border-white/10 rounded-xl p-4 text-center text-2xl tracking-widest uppercase text-white focus:outline-none focus:border-purple-500 transition-colors placeholder:text-white/10">
+            </div>
+            
+            <div class="space-y-1">
+                <label class="text-sm text-purple-200/70 ml-1">Your Name</label>
+                <input type="text" id="player-name-input" maxlength="12" placeholder="LeBron" class="w-full bg-slate-900/50 border border-white/10 rounded-xl p-4 text-center text-lg text-white focus:outline-none focus:border-purple-500 transition-colors placeholder:text-white/10">
+            </div>
+
+            <button onclick="app.joinRoom()" class="btn-primary w-full py-3 mt-2 rounded-xl bg-white text-purple-900 font-bold hover:bg-gray-100 shadow-lg">
+                Enter Lobby
+            </button>
+            
+            <button onclick="app.showLanding()" class="text-xs text-center text-white/30 hover:text-white mt-2">
+                Cancel
+            </button>
+        </section>
+
+        <!-- VIEW 4: PLAYER LOBBY -->
+        <section id="view-player-lobby" class="hidden flex flex-col gap-6 text-center animate-fade-in">
+            <div class="py-6">
+                <div class="inline-block p-4 rounded-full bg-purple-500/10 mb-4 animate-pulse border border-purple-500/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h2 class="text-xl font-semibold">You're in!</h2>
+                <p class="text-purple-200/50 text-sm mt-1">Waiting for host to start...</p>
+            </div>
+
+            <div class="bg-slate-900/30 rounded-xl p-4 text-left border border-white/5">
+                <p class="text-xs uppercase text-white/30 tracking-wider mb-3">Lobby Members</p>
+                <div id="player-lobby-list" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <button onclick="app.leaveRoom()" class="text-sm text-red-400 hover:text-red-300 font-medium py-2 mt-auto">
+                Leave Lobby
+            </button>
+        </section>
+
+        <!-- VIEW 5: TRIVIA GAME (PLAYER) -->
+        <section id="view-game-quiz" class="hidden flex flex-col animate-fade-in relative min-h-[400px]">
+            <div class="w-full bg-white/10 h-1.5 rounded-full mb-6 overflow-hidden">
+                <div id="quiz-timer-bar" class="h-full bg-purple-400 w-full timer-bar"></div>
+            </div>
+
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-xs font-mono text-purple-300">Q <span id="quiz-current-num">1</span>/10</span>
+                <span class="text-xs font-mono text-purple-300">SCORE: <span id="quiz-current-score">0</span></span>
+            </div>
+
+            <div class="bg-slate-900/40 border border-white/10 p-5 rounded-2xl mb-4 min-h-[120px] flex items-center justify-center">
+                <p id="quiz-question-text" class="text-lg font-medium text-center leading-relaxed">
+                    Loading question...
+                </p>
+            </div>
+
+            <div id="quiz-options-container" class="grid grid-cols-1 gap-3 mb-auto"></div>
+
+            <div id="quiz-feedback" class="text-center h-6 text-sm font-bold tracking-wide opacity-0 transition-opacity mt-4">
+                CORRECT!
+            </div>
+        </section>
+
+        <!-- VIEW 6: RESULTS / LEADERBOARD (SHARED) -->
+        <section id="view-leaderboard" class="hidden flex flex-col animate-fade-in text-center min-h-[400px]">
+            <h2 id="leaderboard-title" class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-yellow-500 mb-1">
+                LEADERBOARD
+            </h2>
+            <p id="leaderboard-subtitle" class="text-xs text-white/50 mb-6 uppercase tracking-widest">Live Scores</p>
+
+            <div class="bg-slate-900/50 rounded-2xl border border-white/10 overflow-hidden flex-grow relative mb-4">
+                <div class="grid grid-cols-3 bg-white/5 p-3 text-xs font-bold text-white/50 uppercase tracking-wider">
+                    <div class="text-left pl-2">Rank</div>
+                    <div>Player</div>
+                    <div class="text-right pr-2">Score</div>
+                </div>
+                <div id="leaderboard-list" class="overflow-y-auto h-[250px] scroller">
+                    <div class="p-8 text-white/20 text-sm animate-pulse">Calculating results...</div>
+                </div>
+            </div>
+
+            <div id="host-controls-end" class="hidden flex flex-col gap-2">
+                <button onclick="app.resetToLobby()" class="btn-primary w-full py-3 rounded-xl bg-purple-600 text-white font-bold shadow-lg">
+                    Back to Lobby
+                </button>
+            </div>
+            <div id="player-controls-end" class="hidden mt-4">
+                 <p class="text-xs text-white/30">Waiting for host...</p>
+            </div>
+        </section>
+
+        <!-- VIEW 7: SOCIAL CHAMELEON (HOST & PLAYER) -->
+        <section id="view-game-chameleon" class="hidden flex flex-col animate-fade-in relative min-h-[500px]">
+            <div class="text-center mb-6">
+                <h2 class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-300 to-blue-500">SOCIAL CHAMELEON</h2>
+                <div id="cham-status-bar" class="text-xs text-purple-200/70 mt-1 uppercase tracking-wider">
+                    Phase: Spin the Wheel
+                </div>
+            </div>
+
+            <div id="cham-spinner-container" class="flex-grow flex flex-col items-center justify-center mb-8">
+                <div class="w-48 h-48 rounded-full border-4 border-purple-500/30 flex items-center justify-center relative bg-slate-900/50 shadow-[0_0_30px_rgba(168,85,247,0.2)]">
+                    <div id="cham-spinner-name" class="wheel-name">?</div>
+                </div>
+                <p id="cham-spinner-text" class="text-sm text-white/50 mt-4">Waiting to spin...</p>
+            </div>
+
+            <div id="cham-scenario-card" class="hidden bg-slate-800/50 p-4 rounded-xl border border-white/10 mb-4 text-center">
+                <span class="text-[10px] uppercase text-yellow-500 font-bold tracking-widest">Main Scenario</span>
+                <p id="cham-scenario-text" class="text-sm md:text-base text-white/90 mt-1 leading-relaxed italic">
+                    "You just won a prestigious award..."
+                </p>
+            </div>
+
+            <div id="cham-sub-card" class="hidden bg-gradient-to-br from-indigo-900/50 to-purple-900/50 p-6 rounded-xl border border-indigo-500/30 text-center animate-fade-in relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-indigo-500"></div>
+                <span class="text-[10px] uppercase text-indigo-300 font-bold tracking-widest block mb-2">Your Role</span>
+                <h3 id="cham-sub-target" class="text-xl font-bold text-white mb-1">To Best Friend</h3>
+                <p id="cham-sub-style" class="text-sm text-purple-200 mb-4 bg-white/5 inline-block px-2 py-0.5 rounded">Intimate / Casual</p>
+                <div class="text-left bg-black/20 p-3 rounded-lg">
+                    <p class="text-xs text-white/50 uppercase mb-1">Goal:</p>
+                    <p id="cham-sub-goal" class="text-sm text-white/90">Share joy but be sensitive...</p>
+                </div>
+            </div>
+
+            <!-- HOST CONTROLS -->
+            <div id="cham-host-controls" class="hidden mt-auto pt-4 border-t border-white/5">
+                <button id="btn-cham-spin" onclick="app.chamSpinWheel()" class="btn-primary w-full py-3 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold shadow-lg hidden">
+                    SPIN THE WHEEL
+                </button>
+
+                <div id="cham-select-container" class="hidden flex flex-col gap-2">
+                    <p class="text-xs text-white/50 text-center mb-1">Choose a Scenario for the Player:</p>
+                    <div id="cham-options-list" class="grid grid-cols-1 gap-2"></div>
+                </div>
+
+                <div id="cham-judge-container" class="hidden flex gap-3">
+                    <button onclick="app.chamJudge(false)" class="flex-1 py-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-semibold">
+                        Reject / Next
+                    </button>
+                    <button onclick="app.chamJudge(true)" class="flex-1 py-3 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold shadow-lg">
+                        Approve (+100)
+                    </button>
+                </div>
+
+                <button onclick="app.resetToLobby()" class="mt-4 text-xs text-red-400 hover:text-red-300 w-full py-2 border-t border-white/5">
+                    End Game & Return to Lobby
+                </button>
+            </div>
+
+            <div id="cham-player-wait" class="hidden text-center mt-auto p-4 text-white/30 text-sm animate-pulse">
+                Waiting for host...
+            </div>
+            
+        </section>
+
+        <!-- VIEW 8: GAME 3 - VIDEO DISCUSSION -->
+        <section id="view-game-video" class="hidden flex flex-col animate-fade-in relative min-h-[400px]">
+            <h2 class="text-xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-pink-300 to-rose-500 mb-4">VIDEO DISCUSSION</h2>
+            
+            <div id="video-host-view" class="hidden flex-col gap-4">
+                <div class="video-container shadow-2xl">
+                    <iframe src="https://www.youtube.com/embed/3q0mxPLg39I?si=wTUSMpmP-CuIdhyv" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <div class="bg-white/5 p-4 rounded-xl text-center">
+                    <p class="text-sm text-purple-200">Instructions</p>
+                    <p class="text-xs text-white/50 mt-1">Play the video for the group. Use the questions on player screens to guide discussion.</p>
+                </div>
+                <button onclick="app.resetToLobby()" class="btn-primary w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold shadow-lg mt-auto">
+                    End Session & Return to Lobby
+                </button>
+            </div>
+
+            <div id="video-player-view" class="hidden flex-col gap-4">
+                <div class="bg-indigo-900/30 border border-indigo-500/30 p-6 rounded-2xl text-center animate-pulse">
+                    <h3 class="text-lg font-bold text-indigo-300">EYES ON HOST</h3>
+                    <p class="text-sm text-white/70 mt-1">Watch the video on the main screen and write a short essay (10 sentences) in 5 minutes</p>
+                </div>
+
+                <div class="bg-slate-900/40 border border-white/5 p-4 rounded-xl flex-grow">
+                    <h4 class="text-sm uppercase text-yellow-500 font-bold tracking-widest mb-3 border-b border-white/5 pb-2">Guide Questions</h4>
+                    <ul class="space-y-3 text-sm text-white/80 list-disc list-outside pl-4">
+                        <li>a. What is the title of the movie?</li>
+                        <li>b. Identify what communicative style is used</li>
+                        <li>c. Who is in the conversation and what is their relationship with each other?</li>
+                        <li>d. Where is the conversation taking place?</li>
+                        <li>e. What are they speaking about?</li>
+                        <li>f. What kind of words are they using? Give examples</li>
+                    </ul>
+                </div>
+                
+                <p class="text-center text-xs text-white/30 mt-auto">Waiting for host to end session...</p>
+            </div>
+        </section>
+
+        <!-- VIEW 9: GAME 4 - GUESS THE WORD (RPS) -->
+        <section id="view-game-guess" class="hidden flex flex-col animate-fade-in relative min-h-[500px]">
+            <h2 class="text-center text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-300 to-red-500 mb-2">GUESS THE WORD</h2>
+            
+            <div id="guess-host-view" class="hidden flex-col gap-4 flex-grow">
+                
+                <!-- Step 1: Select Players -->
+                <div id="guess-host-setup" class="bg-slate-900/30 rounded-xl p-4 border border-white/5">
+                    <p class="text-xs uppercase text-white/50 mb-2">1. Tap 2 Players to Duel</p>
+                    <div id="guess-player-list" class="flex flex-wrap gap-2 mb-4"></div>
+                    
+                    <div class="flex items-center justify-between bg-white/5 p-3 rounded-lg border border-white/10">
+                        <div id="guess-slot-1" class="text-sm text-orange-400 font-bold">Select P1</div>
+                        <div class="text-xs text-white/30 font-mono">VS</div>
+                        <div id="guess-slot-2" class="text-sm text-orange-400 font-bold">Select P2</div>
+                    </div>
+                    
+                    <button onclick="app.guessStartRPS()" class="btn-primary w-full mt-3 py-2 bg-orange-600 rounded-lg font-bold text-sm text-white">
+                        Start RPS Battle
+                    </button>
+                    <button onclick="app.resetToLobby()" class="w-full mt-2 py-2 text-xs text-red-400 hover:text-red-300 border border-white/5 rounded-lg">
+                         Cancel & Return to Lobby
+                    </button>
+                </div>
+
+                <!-- Step 2: Monitor RPS -->
+                <div id="guess-host-monitor" class="hidden text-center bg-black/20 p-4 rounded-xl">
+                    <p class="text-xs text-white/50 mb-2">RPS STATUS</p>
+                    <div class="flex justify-between items-center px-4">
+                        <div class="text-center">
+                            <div class="text-2xl" id="guess-monitor-p1-move">⏳</div>
+                            <div class="text-xs mt-1" id="guess-monitor-p1-name">P1</div>
+                        </div>
+                        <div class="text-white/20 font-bold">VS</div>
+                        <div class="text-center">
+                            <div class="text-2xl" id="guess-monitor-p2-move">⏳</div>
+                            <div class="text-xs mt-1" id="guess-monitor-p2-name">P2</div>
+                        </div>
+                    </div>
+                    <div id="guess-host-result" class="text-yellow-400 font-bold mt-3 text-sm min-h-[20px]"></div>
+                    
+                    <button onclick="app.resetToLobby()" class="text-xs text-red-400 hover:text-red-300 mt-4 underline">
+                        End Game
+                    </button>
+                </div>
+
+                <!-- Step 3: Puzzle Control -->
+                <div id="guess-host-puzzle" class="hidden flex-col gap-2 mt-2">
+                    <p class="text-xs uppercase text-white/50">2. Select Puzzle</p>
+                    <div id="guess-puzzle-selector" class="flex gap-2 overflow-x-auto pb-2 scroller"></div>
+                    
+                    <div class="relative bg-black rounded-lg overflow-hidden h-40 flex items-center justify-center border border-white/20">
+                         <img id="guess-host-preview" class="max-h-full max-w-full object-contain opacity-50" src="" alt="Preview" onerror="this.style.display='none';">
+                         <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                             <span class="text-xs bg-black/50 px-2 py-1 rounded">Preview</span>
+                         </div>
+                    </div>
+
+                    <button onclick="app.guessRevealPuzzle()" class="btn-primary w-full py-3 bg-indigo-600 rounded-xl font-bold text-white shadow-lg">
+                        REVEAL TO PLAYERS
+                    </button>
+                    
+                    <button onclick="app.resetToLobby()" class="text-xs text-red-400 py-2 mt-4 hover:text-red-300">
+                        End Game
+                    </button>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW: PLAYER -->
+            <div id="guess-player-view" class="hidden flex-col flex-grow">
+                <div id="guess-spectator" class="text-center flex-grow flex flex-col items-center justify-center animate-fade-in">
+                    <div class="text-4xl mb-4">🥊</div>
+                    <h3 class="text-lg font-bold">Arena Active</h3>
+                    <p id="guess-spectator-msg" class="text-sm text-white/50 mt-2">Waiting for duelists...</p>
+                </div>
+
+                <div id="guess-combat" class="hidden flex-col flex-grow items-center animate-fade-in">
+                    <div class="bg-orange-500/10 border border-orange-500/50 p-2 rounded-lg text-xs text-orange-200 uppercase tracking-widest mb-6">
+                        Make Your Move
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 w-full max-w-sm mb-8">
+                        <button onclick="app.guessSubmitMove('rock')" class="rps-btn aspect-square bg-slate-800 rounded-xl flex items-center justify-center text-4xl hover:bg-slate-700">🪨</button>
+                        <button onclick="app.guessSubmitMove('paper')" class="rps-btn aspect-square bg-slate-800 rounded-xl flex items-center justify-center text-4xl hover:bg-slate-700">📄</button>
+                        <button onclick="app.guessSubmitMove('scissors')" class="rps-btn aspect-square bg-slate-800 rounded-xl flex items-center justify-center text-4xl hover:bg-slate-700">✂️</button>
+                    </div>
+                    
+                    <p id="guess-combat-status" class="text-sm text-white/50 animate-pulse">Waiting for opponent...</p>
+                </div>
+
+                <div id="guess-puzzle-display" class="hidden flex-col flex-grow animate-fade-in">
+                    <div class="bg-indigo-900/20 border border-indigo-500/30 rounded-xl p-4 flex-grow flex items-center justify-center relative overflow-hidden">
+                        <!-- FIX: Removed destructive src="" and added non-destructive error handling -->
+                        <img id="guess-main-image" class="max-w-full max-h-full object-contain shadow-2xl rounded-lg" alt="Puzzle" onerror="this.style.display='none'; document.getElementById('guess-img-error').classList.remove('hidden');">
+                        <!-- FIX: Added dedicated error element -->
+                        <span id="guess-img-error" class="text-white/50 hidden">Image not found</span>
+
+                        <div id="guess-waiting-reveal" class="absolute inset-0 bg-slate-900 flex items-center justify-center flex-col">
+                            <span class="text-4xl mb-2 animate-bounce-custom">🔒</span>
+                            <span class="text-sm text-white/50">Host is choosing a puzzle...</span>
+                        </div>
+                    </div>
+                    <p class="text-center text-xs text-white/30 mt-4">In this activity, the class will be grouped into two. There will be 5 rounds in the game, The (2) players will play rock paper and scissors, and the winner will choose if they guess or answer. If the group guessed correctly, they will gain a point, If not the player can steal the answer. The group with the most points will be declared the winner.</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script src="script.js"></script>
+</body>
+</html>

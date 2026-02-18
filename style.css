@@ -1,0 +1,141 @@
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: #0f0a1e;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden; 
+}
+
+/* Animated Background */
+.bg-gradient-animate {
+    background: linear-gradient(-45deg, #1e1b4b, #312e81, #581c87, #0f0a1e);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: -1;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Glassmorphism Card */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Custom Scrollbar */
+.scroller::-webkit-scrollbar { width: 4px; }
+.scroller::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
+.scroller::-webkit-scrollbar-thumb { background: #a855f7; border-radius: 4px; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.btn-primary { transition: all 0.3s ease; }
+.btn-primary:active { transform: scale(0.98); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -10px rgba(168, 85, 247, 0.3); }
+
+.btn-disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+
+/* Quiz Specific Styles */
+.option-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.2s;
+}
+.option-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: #a855f7; }
+.option-btn.selected { background: #581c87; border-color: #d8b4fe; }
+.option-btn.correct { background: #15803d; border-color: #4ade80; }
+.option-btn.wrong { background: #b91c1c; border-color: #f87171; }
+
+.timer-bar { transition: width 1s linear; }
+
+/* Chameleon Wheel Styles */
+.wheel-name {
+    font-size: 1.5rem; 
+    font-weight: 900;
+    text-transform: uppercase;
+    text-align: center;
+    background: linear-gradient(to right, #c084fc, #a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: pulse 0.5s infinite alternate;
+    word-break: break-word;
+    padding: 0.5rem;
+}
+@media (min-width: 768px) {
+    .wheel-name { font-size: 2rem; }
+}
+
+/* Kick Button */
+.btn-kick {
+    opacity: 1; 
+    transition: opacity 0.2s;
+}
+@media (min-width: 768px) {
+    .btn-kick { opacity: 0; }
+    li:hover .btn-kick { opacity: 1; }
+}
+
+/* Video Responsive Container */
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: black;
+}
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* RPS Animations */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+.animate-bounce-custom {
+    animation: bounce 1s infinite;
+}
+.rps-btn {
+    transition: all 0.2s;
+    border-bottom: 4px solid rgba(0,0,0,0.3);
+}
+.rps-btn:active {
+    transform: translateY(4px);
+    border-bottom: 0px;
+}
+
+/* DEVELOPER PAGE ANIMATIONS */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+.animate-float { animation: float 3s ease-in-out infinite; }
+
+@keyframes text-reveal {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+.reveal-text { opacity: 0; animation: text-reveal 0.8s forwards; }
+.reveal-delay-1 { animation-delay: 0.2s; }
+.reveal-delay-2 { animation-delay: 1.5s; }
+.reveal-delay-3 { animation-delay: 2.5s; }
+.reveal-delay-4 { animation-delay: 3.5s; }
+.reveal-delay-5 { animation-delay: 4.5s; }
